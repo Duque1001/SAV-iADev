@@ -1,0 +1,134 @@
+/* VARIABLES GLOBALES */
+
+   :root {
+    --clr-header: #5b2b82;       /* color del header */
+    /* --clr-header: #ffffff; CAMBIO COMFAMA */
+    --clr-bg: #ffffff;           /* fondo general */
+    --clr-text: #222;            /* texto base */
+
+    /* Sistema dinámico (configuración) */
+    --clr-logout-btn: #4B0F6B;   /* fondo botón */
+    /* --clr-logout-btn: #db0061; CAMBIO COMFAMA */
+    --clr-logout-text: #ffffff;  /* texto botón */
+}
+
+
+/* HEADER */
+
+.header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    width: 100%;
+    box-sizing: border-box; /* IMPORTANTE */
+    margin: 0;
+    height: 64px;
+    background: var(--clr-header);
+    color: #fff;
+    /* color: #000; CAMBIO COMFAMA */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 16px 0 16px; /* más controlado */
+    overflow: hidden; /* evita desborde visual */
+}
+
+
+/* LADO IZQUIERDO */
+
+.header__left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-container {
+    height: 100px;
+    width: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-shrink: 0;
+}
+
+.header-logo {
+    max-height: 100%;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+}
+
+
+/* BOTÓN MENÚ (HAMBURGUESA) */
+
+.menu-toggle {
+    display: none; /* oculto en desktop */
+    background: transparent;
+    color: #fff;
+    /* color: #000; CAMBIO COMFAMA */
+    font-size: 22px;
+    border: none;
+    padding: 6px 8px;
+    cursor: pointer;
+}
+
+
+/* LADO DERECHO */
+
+.header__right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-right: 4px; /* pequeño ajuste */
+    flex-shrink: 0;
+}
+
+.welcome {
+    font-size: 12px;
+    opacity: 0.95;
+    /* color: #000; CAMBIO COMFAMA */
+}
+
+
+/* BOTONES GENERALES */
+
+.btn {
+    border: none;
+    border-radius: 20px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+
+/* BOTÓN LOGOUT (DINÁMICO) */
+
+.btn--logout {
+    background-color: var(--clr-logout-btn);
+    color: var(--clr-logout-text) !important;
+    border: none;
+    border-radius: 20px;
+    padding: 6px 14px;
+    transition: all 0.3s ease;
+}
+
+.btn--logout:hover {
+    color: var(--clr-logout-text) !important;
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 992px) {
+    .menu-toggle {
+        display: inline-block;
+    }
+}

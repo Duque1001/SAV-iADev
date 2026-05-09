@@ -1,0 +1,114 @@
+/* Variables de estilos para el sidenav */
+:root {
+    --sidenav-w: 220px; /* ancho del menú lateral */
+    --clr-sidebar-btn: #F49A20;   /*color de fondo de botones */
+    /* --clr-sidebar-btn: #db0061; CAMBIO COMFAMA */
+    --clr-sidebar-text: #ffffff;  /* color de texto de botones */
+}
+
+/* Overlay oscuro que aparece en mobile cuando el menú está abierto */
+.overlay {
+    position: fixed;
+    inset: 0; /* ocupa toda la pantalla */
+    background: rgba(0, 0, 0, .2);
+    opacity: 0; /* oculto por defecto */
+    pointer-events: none; /* no interactivo cuando está oculto */
+    transition: .2s ease;
+    z-index: 8;
+}
+
+/* Muestra el overlay */
+.overlay--show {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* Contenedor principal del sidenav */
+.sidenav {
+    width: var(--sidenav-w);
+    padding: 16px;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 64px - 48px - 32px); /* alineado con layout general */
+}
+
+/* Contenedor de navegación */
+.sidenav__nav {
+    display: flex;
+    flex-direction: column; /* botones en columna */
+    gap: 12px;
+}
+
+/* Botones de navegación */
+.nav-btn {
+    width: 70%;
+    text-align: center;
+    background: var(--clr-sidebar-btn);
+    color: var(--clr-sidebar-text);
+    font-weight: 700;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 12px;
+    cursor: pointer;
+    transition: filter .15s ease;
+}
+
+/* Efecto hover del botón */
+.nav-btn:hover {
+    filter: brightness(.95);
+}
+
+/* Estilo del botón activo */
+.nav-btn--active {
+    outline: 2px solid #fff;
+}
+
+/* Footer del menú (marca + redes sociales) */
+.sidenav__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0;
+    margin-top: auto; /* empuja el contenido al fondo */
+    padding-top: 12px;
+    justify-content: flex-start;
+}
+
+.sidenav__brand {
+    display: block;
+    margin-bottom: 0;
+}
+
+.sidenav__brand-logo {
+    width: 180px;
+    height: auto;
+    display: block;
+}
+
+/* SIDENAV EN MOBILE */
+@media (max-width: 800px) {
+    /* Panel lateral deslizante */
+    .sidenav {
+        position: fixed;
+        top: 64px; /* debajo del header */
+        left: 0;
+        height: calc(100vh - 64px);
+        background: #5b2b82; /* fondo del panel */
+        transform: translateX(-105%); /* oculto fuera de pantalla */
+        transition: transform .2s ease;
+        z-index: 9;
+    }
+
+    /* Muestra el menú cuando está abierto */
+    .sidenav--open {
+        transform: translateX(0%);
+    }
+
+    /* Botones dentro del menú en mobile */
+    .sidenav__nav .nav-btn {
+        background: var(--clr-sidebar-btn);
+        color: var(--clr-sidebar-text);
+        font-weight: 700;
+    }
+}
